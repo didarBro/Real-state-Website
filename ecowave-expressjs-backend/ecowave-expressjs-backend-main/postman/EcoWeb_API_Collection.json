@@ -1,0 +1,3802 @@
+{
+	"info": {
+		"_postman_id": "ecoweb-api-collection-v2",
+		"name": "EcoWeb API Collection",
+		"description": "API collection for EcoWeb backend - About Us, Partner, Portfolio (Projects), Project, Specialization, Client, Team Member, Statistic, Media Publication, Interior Design Service, and Blog modules",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "About Us",
+			"item": [
+				{
+					"name": "Get About Us",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/about-us",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"about-us"
+							]
+						},
+						"description": "Get the about us information"
+					},
+					"response": []
+				},
+				{
+					"name": "Create About Us",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "heading",
+									"value": "About EcoWeb",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "We are a leading environmental solutions company dedicated to creating a sustainable future.",
+									"type": "text"
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": [],
+									"description": "Upload multiple image files (up to 10)"
+								},
+								{
+									"key": "images",
+									"value": "[{\"title\": \"Team Working\", \"alt\": \"Our team working on sustainable projects\", \"order\": 0}, {\"title\": \"Green Energy\", \"alt\": \"Green energy solutions in action\", \"order\": 1}]",
+									"type": "text",
+									"description": "JSON string for image metadata (title, alt text, and order)"
+								},
+								{
+									"key": "features",
+									"value": "[{\"icon\": \"🌱\", \"title\": \"Sustainable Solutions\", \"description\": \"We develop innovative solutions that promote environmental sustainability.\", \"order\": 0}, {\"icon\": \"🤝\", \"title\": \"Expert Team\", \"description\": \"Our team consists of experienced professionals passionate about creating a better future.\", \"order\": 1}]",
+									"type": "text",
+									"description": "JSON string for features array"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/about-us",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"about-us"
+							]
+						},
+						"description": "Create a new about us entry with image uploads. Upload image files and provide metadata as JSON string."
+					},
+					"response": []
+				},
+				{
+					"name": "Update About Us",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "heading",
+									"value": "Updated About EcoWeb",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "description",
+									"value": "Updated description about our company.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": [],
+									"description": "Upload new image files (optional, replaces existing ones)",
+									"disabled": true
+								},
+								{
+									"key": "images",
+									"value": "[{\"title\": \"Updated Image Title\", \"alt\": \"Updated alt text\", \"order\": 0}]",
+									"type": "text",
+									"description": "JSON string for image metadata (title, alt text, and order)",
+									"disabled": true
+								},
+								{
+									"key": "features",
+									"value": "[{\"icon\": \"🌱\", \"title\": \"Updated Feature\", \"description\": \"Updated feature description\", \"order\": 0}]",
+									"type": "text",
+									"description": "JSON string for features array",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/about-us/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"about-us",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "about-us-id-here",
+									"description": "About Us ID"
+								}
+							]
+						},
+						"description": "Update an existing about us entry. All fields are optional."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete About Us",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/about-us/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"about-us",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "about-us-id-here",
+									"description": "About Us ID"
+								}
+							]
+						},
+						"description": "Delete an about us entry and all associated images"
+					},
+					"response": []
+				},
+				{
+					"name": "About Us Images",
+					"item": [
+						{
+							"name": "Get About Us Image",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/about-us/images/:imageId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"about-us",
+										"images",
+										":imageId"
+									],
+									"variable": [
+										{
+											"key": "imageId",
+											"value": "image-id-here",
+											"description": "Image ID"
+										}
+									]
+								},
+								"description": "Get a specific about us image by ID"
+							},
+							"response": []
+						},
+						{
+							"name": "Create About Us Image",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "aboutUsId",
+											"value": "about-us-id-here",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": [],
+											"description": "Image file to upload"
+										},
+										{
+											"key": "title",
+											"value": "Image Title",
+											"type": "text"
+										},
+										{
+											"key": "alt",
+											"value": "Image alt text",
+											"type": "text"
+										},
+										{
+											"key": "order",
+											"value": "0",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/about-us/images",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"about-us",
+										"images"
+									]
+								},
+								"description": "Create a new about us image with file upload"
+							},
+							"response": []
+						},
+						{
+							"name": "Update About Us Image",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "image",
+											"type": "file",
+											"src": [],
+											"description": "New image file (optional, replaces old one)",
+											"disabled": true
+										},
+										{
+											"key": "title",
+											"value": "Updated Image Title",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "alt",
+											"value": "Updated alt text",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "order",
+											"value": "1",
+											"type": "text",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/about-us/images/:imageId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"about-us",
+										"images",
+										":imageId"
+									],
+									"variable": [
+										{
+											"key": "imageId",
+											"value": "image-id-here",
+											"description": "Image ID"
+										}
+									]
+								},
+								"description": "Update an existing about us image. All fields are optional."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete About Us Image",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/about-us/images/:imageId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"about-us",
+										"images",
+										":imageId"
+									],
+									"variable": [
+										{
+											"key": "imageId",
+											"value": "image-id-here",
+											"description": "Image ID"
+										}
+									]
+								},
+								"description": "Delete an about us image and its file"
+							},
+							"response": []
+						}
+					],
+					"description": "Endpoints for managing about us images"
+				}
+			],
+			"description": "Endpoints for managing about us content with FormData image uploads"
+		},
+		{
+			"name": "Partner",
+			"item": [
+				{
+					"name": "Get All Partners",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/partner",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"partner"
+							]
+						},
+						"description": "Get all partners"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Partner By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/partner/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"partner",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "partner-id-here",
+									"description": "Partner ID"
+								}
+							]
+						},
+						"description": "Get a specific partner by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Partner",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Partner Company Name",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": [],
+									"description": "Partner logo/image file (JPEG, PNG, GIF, WebP, max 5MB)"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/partner",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"partner"
+							]
+						},
+						"description": "Create a new partner with image upload"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Partner",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Updated Partner Company Name",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": [],
+									"description": "New image file (optional, replaces old one)",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/partner/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"partner",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "partner-id-here",
+									"description": "Partner ID"
+								}
+							]
+						},
+						"description": "Update an existing partner. All fields are optional."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Partner",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/partner/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"partner",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "partner-id-here",
+									"description": "Partner ID"
+								}
+							]
+						},
+						"description": "Delete a partner and its associated image file"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing partners with FormData image uploads"
+		},
+		{
+			"name": "Portfolio",
+			"item": [
+				{
+					"name": "Get All Project Types",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/types",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"types"
+							]
+						},
+						"description": "Retrieves all unique project types (id, name, and slug) sorted alphabetically. Returns all types that have been created in the database. Useful for dropdowns, filters, or listing all available project types."
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Projects Data",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/all/projects",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"all",
+								"projects"
+							]
+						},
+						"description": "Retrieves all portfolio projects with complete data (no pagination). Returns all projects sorted by creation date (newest first) with all fields including slug, feature, images, testimonials, etc."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Featured Projects",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/projects/featured",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"projects",
+								"featured"
+							]
+						},
+						"description": "Retrieves all featured projects (where feature=true) with complete data. Returns all featured projects sorted by creation date (newest first) with all fields including slug, feature, images, testimonials, etc. This endpoint is useful for displaying featured/highlighted projects on the homepage or featured section."
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Projects with Filters",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/projects?type=All&page=1&limit=12",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"projects"
+							],
+							"query": [
+								{
+									"key": "type",
+									"value": "All",
+									"description": "Filter by project type name (can include spaces like 'Urban Planning', will be automatically slugified for querying). Use 'All' or omit to get all projects. Example: 'Urban Planning', 'Commercial', 'Residential'",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination (default: 1)",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "12",
+									"description": "Number of items per page (default: 12)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieves all portfolio projects with optional filtering by project type. Supports pagination. The response includes a 'total' count at the top level showing how many projects match the filter. Type parameter accepts any string (including spaces like 'Urban Planning') - it will be automatically slugified for database querying. If no type is provided or type is 'All', returns all projects. Response structure: { projects: [...], total: <count>, pagination: {...}, filters: {...} }"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Projects by Type (All Projects)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/projects/type?page=1&limit=12",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"projects",
+								"type"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination (default: 1)",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "12",
+									"description": "Number of items per page (default: 12)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Retrieves all projects when no type is specified. The response includes a 'total' count at the top level. Response structure: { projects: [...], total: <count>, pagination: {...}, filters: {...} }"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Projects by Type (Filtered)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/projects/type/:type?page=1&limit=12",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"projects",
+								"type",
+								":type"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination (default: 1)",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "12",
+									"description": "Number of items per page (default: 12)",
+									"disabled": true
+								}
+							],
+							"variable": [
+								{
+									"key": "type",
+									"value": "Commercial",
+									"description": "Project type name (can include spaces like 'Urban Planning', will be automatically slugified for querying). Use 'all' or omit the type parameter to get all projects. Example: 'Commercial', 'Urban Planning', 'Residential'"
+								}
+							]
+						},
+						"description": "Retrieves projects filtered by a specific project type. The response includes a 'total' count at the top level showing how many projects match the type filter. Type parameter accepts any string (including spaces like 'Urban Planning') - it will be automatically slugified for database querying. Use 'all' as the type value or omit the type parameter to get all projects. Response structure: { projects: [...], total: <count>, pagination: {...}, filters: {...} }"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Project by Name/Title",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/project/:name",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"project",
+								":name"
+							],
+							"variable": [
+								{
+									"key": "name",
+									"value": "Tech Campus Headquarters",
+									"description": "Project name or title (URL encoded)"
+								}
+							]
+						},
+						"description": "Retrieves complete project details by project name or title. The name parameter can be provided with spaces (e.g., 'Tech Campus Headquarters') - it will be automatically slugified for searching. The system searches by slug field, so any string input will be converted to a slug format for matching."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Project Basic Info by Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/project/:name/basic",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"project",
+								":name",
+								"basic"
+							],
+							"variable": [
+								{
+									"key": "name",
+									"value": "Tech Campus Headquarters",
+									"description": "Project name or title (URL encoded)"
+								}
+							]
+						},
+						"description": "Retrieves basic project information by project name or title. The name parameter can be provided with spaces (e.g., 'Tech Campus Headquarters') - it will be automatically slugified for searching. The system searches by slug field."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Project Before Images by Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/project/:name/before-images",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"project",
+								":name",
+								"before-images"
+							],
+							"variable": [
+								{
+									"key": "name",
+									"value": "Tech Campus Headquarters",
+									"description": "Project name or title (URL encoded)"
+								}
+							]
+						},
+						"description": "Retrieves before images for a project by project name or title. The name parameter can be provided with spaces (e.g., 'Tech Campus Headquarters') - it will be automatically slugified for searching. The system searches by slug field."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Project Overview by Name",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/project/:name/overview",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"project",
+								":name",
+								"overview"
+							],
+							"variable": [
+								{
+									"key": "name",
+									"value": "Tech Campus Headquarters",
+									"description": "Project name or title (URL encoded)"
+								}
+							]
+						},
+						"description": "Retrieves project overview information by project name or title. The name parameter can be provided with spaces (e.g., 'Tech Campus Headquarters') - it will be automatically slugified for searching. The system searches by slug field."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Project",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Tech Campus Headquarters",
+									"type": "text"
+								},
+								{
+									"key": "type",
+									"value": "Commercial",
+									"type": "text",
+									"description": "Project type (any string - spaces allowed, will be automatically slugified and stored. If type doesn't exist in database, it will be created automatically.)"
+								},
+								{
+									"key": "projectType",
+									"value": "Office Building",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "An innovative workspace designed to foster creativity and collaboration with sustainable features.",
+									"type": "text"
+								},
+								{
+									"key": "location",
+									"value": "Gulshan, Dhaka",
+									"type": "text"
+								},
+								{
+									"key": "hero_image",
+									"type": "file",
+									"src": [],
+									"description": "Hero image file (JPEG, PNG, GIF, WebP, max 5MB) - Required. Alternatively, you can provide hero_image as a URL string."
+								},
+								{
+									"key": "hero_image",
+									"value": "https://example.com/images/hero-image.jpg",
+									"type": "text",
+									"description": "Hero image URL (optional, use if not uploading file). Either file upload or URL is required.",
+									"disabled": true
+								},
+								{
+									"key": "year",
+									"value": "2024",
+									"type": "text"
+								},
+								{
+									"key": "area",
+									"value": "50000 sq ft",
+									"type": "text"
+								},
+								{
+									"key": "client",
+									"value": "Tasmia Khan",
+									"type": "text"
+								},
+								{
+									"key": "projectOverview",
+									"value": "This cutting-edge tech campus redefines the modern workplace. The design prioritizes employee wellbeing through abundant natural light, biophilic design elements, and flexible collaborative spaces. Green rooftop terraces provide outdoor meeting areas and urban gardens. The building achieves LEED Platinum certification through innovative sustainable systems including solar panels, rainwater harvesting, and advanced HVAC systems.",
+									"type": "text"
+								},
+								{
+									"key": "keyFeatures",
+									"value": "[{\"title\": \"LEED Platinum certified\", \"bulletPoints\": [\"AI in Diagnostic Imaging\", \"Advanced Technology Integration\", \"Sustainable Design Features\"]}, {\"title\": \"Amenities\", \"bulletPoints\": [\"Flexible collaborative workspaces\", \"Electric vehicle charging stations\", \"Rooftop gardens and terraces\", \"On-site fitness center and cafe\"]}, {\"title\": \"Technology\", \"bulletPoints\": [\"Advanced air filtration systems\", \"Smart building automation\", \"Energy-efficient HVAC systems\"]}]",
+									"type": "text",
+									"description": "JSON string array of key feature objects. Each object has 'title' (string) and 'bulletPoints' (array of strings). Example: [{\"title\": \"Feature Title\", \"bulletPoints\": [\"Point 1\", \"Point 2\"]}]"
+								},
+								{
+									"key": "duration",
+									"value": "6-12 Weeks",
+									"type": "text"
+								},
+								{
+									"key": "feature",
+									"value": "false",
+									"type": "text",
+									"description": "Feature flag (boolean: true or false). Defaults to false if not provided. Use 'true' or '1' to mark project as featured, 'false' or '0' for non-featured."
+								},
+								{
+									"key": "imagePair_0_beforeImage",
+									"type": "file",
+									"src": [],
+									"description": "Pair 1 - Before image (recommended: upload pairs together)"
+								},
+								{
+									"key": "imagePair_0_afterImage",
+									"type": "file",
+									"src": [],
+									"description": "Pair 1 - After image (recommended: upload pairs together)"
+								},
+								{
+									"key": "imagePair_1_beforeImage",
+									"type": "file",
+									"src": [],
+									"description": "Pair 2 - Before image (optional: add more pairs as needed)"
+								},
+								{
+									"key": "imagePair_1_afterImage",
+									"type": "file",
+									"src": [],
+									"description": "Pair 2 - After image (optional: add more pairs as needed)"
+								},
+								{
+									"key": "beforeImages",
+									"type": "file",
+									"src": [],
+									"description": "Alternative Method: Array-based upload - Before image 1 (pairs with afterImages[0] by index)",
+									"disabled": true
+								},
+								{
+									"key": "beforeImages",
+									"type": "file",
+									"src": [],
+									"description": "Alternative Method: Array-based upload - Before image 2 (pairs with afterImages[1] by index)",
+									"disabled": true
+								},
+								{
+									"key": "afterImages",
+									"type": "file",
+									"src": [],
+									"description": "Alternative Method: Array-based upload - After image 1 (pairs with beforeImages[0] by index)",
+									"disabled": true
+								},
+								{
+									"key": "afterImages",
+									"type": "file",
+									"src": [],
+									"description": "Alternative Method: Array-based upload - After image 2 (pairs with beforeImages[1] by index)",
+									"disabled": true
+								},
+								{
+									"key": "images",
+									"value": "[{\"beforeImage\": {\"url\": \"https://example.com/images/before-1.jpg\"}, \"afterImage\": {\"url\": \"https://example.com/images/after-1.jpg\"}}, {\"beforeImage\": {\"url\": \"https://example.com/images/before-2.jpg\"}, \"afterImage\": {\"url\": \"https://example.com/images/after-2.jpg\"}}]",
+									"type": "text",
+									"description": "Alternative Method: JSON string array of image pairs with URLs (use if providing URLs directly instead of file uploads)",
+									"disabled": true
+								},
+								{
+									"key": "testimonial",
+									"value": "{\"title\": \"Home Decor Inspiration\", \"description\": \"Lorem ipsum dolor sit amet consectetur. Mi ut vestibulum sagittis ornare fringilla semper congue faucibus quis. Quis est faucibus quis amet mattis quis dui lorem maecenas. In non nec id vel.\", \"videos\": [{\"videoUrl\": \"https://example.com/videos/testimonial-1.mp4\", \"thumbnail_url\": \"https://example.com/thumbnails/testimonial-1.jpg\"}, {\"videoUrl\": \"https://example.com/videos/testimonial-2.mp4\", \"thumbnail_url\": \"https://example.com/thumbnails/testimonial-2.jpg\"}]}",
+									"type": "text",
+									"description": "JSON string object with title (string), description (string), and videos (array of video objects). Each video object must have videoUrl (string) and thumbnail_url (string). Example: {\"title\": \"Testimonial Title\", \"description\": \"Description text\", \"videos\": [{\"videoUrl\": \"url1\", \"thumbnail_url\": \"thumb1\"}, {\"videoUrl\": \"url2\", \"thumbnail_url\": \"thumb2\"}]}"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/project",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"project"
+							]
+						},
+						"description": "Creates a complete new project with all details. Use form-data format. Images are stored as pairs (one beforeImage + one afterImage per pair). RECOMMENDED METHOD: Upload pairs together using field names like 'imagePair_0_beforeImage' and 'imagePair_0_afterImage' for the first pair, 'imagePair_1_beforeImage' and 'imagePair_1_afterImage' for the second pair, etc. ALTERNATIVE METHODS: (1) Use 'beforeImages' and 'afterImages' arrays (paired by index), or (2) Provide 'images' as JSON string with array of pairs (for URLs). Required fields: title (will be automatically slugified and stored in slug field), type (any string - spaces allowed, will be automatically slugified), description, location, hero_image (file or URL), year, area, client, projectOverview, testimonial. Optional fields: feature (boolean, defaults to false). Image files: hero_image (1 file), imagePair_N_beforeImage/imagePair_N_afterImage (recommended), or beforeImages/afterImages arrays (alternative). Complex fields (keyFeatures, testimonial) should be provided as JSON strings. KEY FEATURES FORMAT: Array of objects with 'title' (string) and 'bulletPoints' (array of strings). Example: [{\"title\": \"Feature Title\", \"bulletPoints\": [\"Point 1\", \"Point 2\"]}]. TESTIMONIAL FORMAT: Object with 'title' (string), 'description' (string), and 'videos' (array of video objects). Each video object must have 'videoUrl' (string) and 'thumbnail_url' (string). Example: {\"title\": \"Title\", \"description\": \"Description\", \"videos\": [{\"videoUrl\": \"url1\", \"thumbnail_url\": \"thumb1\"}, {\"videoUrl\": \"url2\", \"thumbnail_url\": \"thumb2\"}]}. NOTE: The 'type' field accepts any string value. The system will automatically slugify the type name (e.g., 'Urban Planning' becomes 'urban-planning') and check if it exists in the database. If the type doesn't exist, it will be created automatically before creating the project. The 'title' field will also be automatically slugified and stored in the 'slug' field for URL-friendly searching."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Project",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Updated Tech Campus Headquarters",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "type",
+									"value": "Commercial",
+									"type": "text",
+									"description": "Project type (any string - spaces allowed, will be automatically slugified. If type doesn't exist in database, it will be created automatically.)",
+									"disabled": true
+								},
+								{
+									"key": "projectType",
+									"value": "Updated Office Building",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "description",
+									"value": "Updated description",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "location",
+									"value": "Updated Location",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "hero_image",
+									"type": "file",
+									"src": [],
+									"description": "New hero image file (optional, replaces old one). File upload takes precedence over URL.",
+									"disabled": true
+								},
+								{
+									"key": "hero_image",
+									"value": "https://example.com/images/updated-hero-image.jpg",
+									"type": "text",
+									"description": "New hero image URL (optional, use if not uploading file)",
+									"disabled": true
+								},
+								{
+									"key": "year",
+									"value": "2024",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "area",
+									"value": "55000 sq ft",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "client",
+									"value": "Updated Client",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "projectOverview",
+									"value": "Updated project overview",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "keyFeatures",
+									"value": "[{\"title\": \"Updated Feature Title\", \"bulletPoints\": [\"Updated point 1\", \"Updated point 2\"]}]",
+									"type": "text",
+									"description": "JSON string array of key feature objects. Each object has 'title' (string) and 'bulletPoints' (array of strings). Example: [{\"title\": \"Feature Title\", \"bulletPoints\": [\"Point 1\", \"Point 2\"]}]",
+									"disabled": true
+								},
+								{
+									"key": "duration",
+									"value": "8-16 Weeks",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "feature",
+									"value": "true",
+									"type": "text",
+									"description": "Feature flag (boolean: true or false). Use 'true' or '1' to mark project as featured, 'false' or '0' for non-featured.",
+									"disabled": true
+								},
+								{
+									"key": "imagePair_0_beforeImage",
+									"type": "file",
+									"src": [],
+									"description": "Pair 1 - Before image (recommended: upload pairs together, optional)",
+									"disabled": true
+								},
+								{
+									"key": "imagePair_0_afterImage",
+									"type": "file",
+									"src": [],
+									"description": "Pair 1 - After image (recommended: upload pairs together, optional)",
+									"disabled": true
+								},
+								{
+									"key": "imagePair_1_beforeImage",
+									"type": "file",
+									"src": [],
+									"description": "Pair 2 - Before image (optional: add more pairs as needed)",
+									"disabled": true
+								},
+								{
+									"key": "imagePair_1_afterImage",
+									"type": "file",
+									"src": [],
+									"description": "Pair 2 - After image (optional: add more pairs as needed)",
+									"disabled": true
+								},
+								{
+									"key": "beforeImages",
+									"type": "file",
+									"src": [],
+									"description": "Alternative Method: Array-based upload - Before image (pairs with afterImages by index, optional)",
+									"disabled": true
+								},
+								{
+									"key": "afterImages",
+									"type": "file",
+									"src": [],
+									"description": "Alternative Method: Array-based upload - After image (pairs with beforeImages by index, optional)",
+									"disabled": true
+								},
+								{
+									"key": "images",
+									"value": "[{\"beforeImage\": {\"url\": \"https://example.com/images/updated-before-1.jpg\"}, \"afterImage\": {\"url\": \"https://example.com/images/updated-after-1.jpg\"}}]",
+									"type": "text",
+									"description": "Alternative Method: JSON string array of image pairs with URLs (use if providing URLs directly instead of file uploads, optional)",
+									"disabled": true
+								},
+								{
+									"key": "testimonial",
+									"value": "{\"title\": \"Updated Testimonial\", \"description\": \"Updated testimonial description\", \"videos\": [{\"videoUrl\": \"https://example.com/videos/updated-testimonial-1.mp4\", \"thumbnail_url\": \"https://example.com/thumbnails/updated-testimonial-1.jpg\"}, {\"videoUrl\": \"https://example.com/videos/updated-testimonial-2.mp4\", \"thumbnail_url\": \"https://example.com/thumbnails/updated-testimonial-2.jpg\"}]}",
+									"type": "text",
+									"description": "JSON string object with title (string), description (string), and videos (array of video objects). Each video object must have videoUrl (string) and thumbnail_url (string). Example: {\"title\": \"Testimonial Title\", \"description\": \"Description text\", \"videos\": [{\"videoUrl\": \"url1\", \"thumbnail_url\": \"thumb1\"}, {\"videoUrl\": \"url2\", \"thumbnail_url\": \"thumb2\"}]}",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/project/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"project",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "project-id-here",
+									"description": "Project ID"
+								}
+							]
+						},
+						"description": "Updates an existing project by project ID. All fields are optional. Use form-data format. Images are stored as pairs (one beforeImage + one afterImage per pair). RECOMMENDED METHOD: Upload pairs together using field names like 'imagePair_0_beforeImage' and 'imagePair_0_afterImage' for the first pair, 'imagePair_1_beforeImage' and 'imagePair_1_afterImage' for the second pair, etc. ALTERNATIVE METHODS: (1) Use 'beforeImages' and 'afterImages' arrays (paired by index), or (2) Provide 'images' as JSON string with array of pairs (for URLs). Image files: hero_image (1 file, optional), imagePair_N_beforeImage/imagePair_N_afterImage (recommended, optional), or beforeImages/afterImages arrays (alternative, optional). Complex fields (keyFeatures, testimonial) should be provided as JSON strings. KEY FEATURES FORMAT: Array of objects with 'title' (string) and 'bulletPoints' (array of strings). Example: [{\"title\": \"Feature Title\", \"bulletPoints\": [\"Point 1\", \"Point 2\"]}]. TESTIMONIAL FORMAT: Object with 'title' (string), 'description' (string), and 'videos' (array of video objects). Each video object must have 'videoUrl' (string) and 'thumbnail_url' (string). Example: {\"title\": \"Title\", \"description\": \"Description\", \"videos\": [{\"videoUrl\": \"url1\", \"thumbnail_url\": \"thumb1\"}, {\"videoUrl\": \"url2\", \"thumbnail_url\": \"thumb2\"}]}. Optional fields: feature (boolean). NOTE: The 'type' field accepts any string value. The system will automatically slugify the type name and check if it exists in the database. If the type doesn't exist, it will be created automatically. If 'title' is updated, it will be automatically slugified and the 'slug' field will be updated accordingly."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Project",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/portfolio/project/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"portfolio",
+								"project",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "project-id-here",
+									"description": "Project ID"
+								}
+							]
+						},
+						"description": "Deletes a project by project ID."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing portfolio projects with filtering, pagination, and complete project details including image pairs (beforeImage + afterImage) and testimonials. Images are stored as pairs - upload beforeImages and afterImages arrays (paired by index) or provide 'images' JSON array with pairs. Project types can be any string value - the system automatically slugifies type names and creates new types in the database if they don't exist."
+		},
+		{
+			"name": "Project",
+			"item": [
+				{
+					"name": "Get Project",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/project",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"project"
+							]
+						},
+						"description": "Get the project information"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Project",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "heading",
+									"value": "Our Projects",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Explore our portfolio of innovative projects that showcase our expertise and commitment to excellence.",
+									"type": "text"
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": [],
+									"description": "Upload multiple image files (up to 10)"
+								},
+								{
+									"key": "projects",
+									"value": "[{\"title\": \"Project Title 1\", \"description\": \"Project description 1\", \"order\": 0}, {\"title\": \"Project Title 2\", \"description\": \"Project description 2\", \"order\": 1}]",
+									"type": "text",
+									"description": "JSON string for project items metadata (title, description, order)"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/project",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"project"
+							]
+						},
+						"description": "Create a new project with image uploads. Upload image files and provide metadata as JSON string."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Project",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "heading",
+									"value": "Updated Our Projects",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "description",
+									"value": "Updated project description",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": [],
+									"description": "Upload new image files (optional, replaces existing ones)",
+									"disabled": true
+								},
+								{
+									"key": "projects",
+									"value": "[{\"title\": \"Updated Project Title\", \"description\": \"Updated description\", \"order\": 0}]",
+									"type": "text",
+									"description": "JSON string for project items metadata",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/project/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"project",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "project-id-here",
+									"description": "Project ID"
+								}
+							]
+						},
+						"description": "Update an existing project. All fields are optional."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Project",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/project/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"project",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "project-id-here",
+									"description": "Project ID"
+								}
+							]
+						},
+						"description": "Delete a project and all associated project items and their image files"
+					},
+					"response": []
+				},
+				{
+					"name": "Project Items",
+					"item": [
+						{
+							"name": "Get Project Item",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/project/items/:itemId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"project",
+										"items",
+										":itemId"
+									],
+									"variable": [
+										{
+											"key": "itemId",
+											"value": "item-id-here",
+											"description": "Project Item ID"
+										}
+									]
+								},
+								"description": "Get a specific project item by ID"
+							},
+							"response": []
+						},
+						{
+							"name": "Create Project Item",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "projectId",
+											"value": "project-id-here",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": [],
+											"description": "Project item image file (JPEG, PNG, GIF, WebP, max 5MB)"
+										},
+										{
+											"key": "title",
+											"value": "Project Item Title",
+											"type": "text"
+										},
+										{
+											"key": "description",
+											"value": "Project item description",
+											"type": "text"
+										},
+										{
+											"key": "order",
+											"value": "0",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/project/items",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"project",
+										"items"
+									]
+								},
+								"description": "Create a new project item with image upload"
+							},
+							"response": []
+						},
+						{
+							"name": "Update Project Item",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "image",
+											"type": "file",
+											"src": [],
+											"description": "New image file (optional, replaces old one)",
+											"disabled": true
+										},
+										{
+											"key": "title",
+											"value": "Updated Project Item Title",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "description",
+											"value": "Updated project item description",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "order",
+											"value": "1",
+											"type": "text",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/project/items/:itemId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"project",
+										"items",
+										":itemId"
+									],
+									"variable": [
+										{
+											"key": "itemId",
+											"value": "item-id-here",
+											"description": "Project Item ID"
+										}
+									]
+								},
+								"description": "Update an existing project item. All fields are optional."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Project Item",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/project/items/:itemId",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"project",
+										"items",
+										":itemId"
+									],
+									"variable": [
+										{
+											"key": "itemId",
+											"value": "item-id-here",
+											"description": "Project Item ID"
+										}
+									]
+								},
+								"description": "Delete a project item and its associated image file"
+							},
+							"response": []
+						}
+					],
+					"description": "Endpoints for managing project items"
+				}
+			],
+			"description": "Endpoints for managing projects with FormData image uploads"
+		},
+		{
+			"name": "Specialization",
+			"item": [
+				{
+					"name": "Get All Specializations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/specialization",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"specialization"
+							]
+						},
+						"description": "Get all specializations sorted by order"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Specialization By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/specialization/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"specialization",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "specialization-id-here",
+									"description": "Specialization ID"
+								}
+							]
+						},
+						"description": "Get a specific specialization by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Specialization",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Our Specialization",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Lorem ipsum dolor sit amet consectetur. Mi ut vestibulum sagittis ornare fringilla semper congue faucibus quis. Quis est faucibus quis amet mattis quis dui lorem maecenas. In non nec id vel.",
+									"type": "text"
+								},
+								{
+									"key": "order",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": [],
+									"description": "Upload image file 1"
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": [],
+									"description": "Upload image file 2"
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": [],
+									"description": "Upload image file 3"
+								},
+								{
+									"key": "images",
+									"value": "[{\"title\": \"Modern Living Room\", \"description\": \"Lorem Ipsum dolor sit amet\", \"order\": 0}, {\"title\": \"Minimalist Design\", \"description\": \"Lorem Ipsum dolor sit amet\", \"order\": 1}, {\"title\": \"Spacious Interior\", \"description\": \"Lorem Ipsum dolor sit amet\", \"order\": 2}]",
+									"type": "text",
+									"description": "JSON string for images metadata (title, description, and order). Must match the order of uploaded files."
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/specialization",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"specialization"
+							]
+						},
+						"description": "Create a new specialization with multiple images. Each image must have a title and description. Upload image files and provide images metadata as JSON string."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Specialization",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "name",
+									"value": "Updated Our Specialization",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "description",
+									"value": "Updated description about our specialization.",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "order",
+									"value": "1",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "images",
+									"type": "file",
+									"src": [],
+									"description": "Upload new image file to add or replace existing (optional)",
+									"disabled": true
+								},
+								{
+									"key": "images",
+									"value": "[{\"id\": \"existing-image-id\", \"title\": \"Updated Title\", \"description\": \"Updated description\", \"order\": 0}, {\"title\": \"New Image Title\", \"description\": \"New image description\", \"order\": 1}]",
+									"type": "text",
+									"description": "JSON string for images array. Include 'id' for existing images to update, omit 'id' for new images. For new images, upload files and they will be matched by order.",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/specialization/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"specialization",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "specialization-id-here",
+									"description": "Specialization ID"
+								}
+							]
+						},
+						"description": "Update an existing specialization. All fields are optional. Include image 'id' for existing images to update, omit for new images."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Specialization",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/specialization/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"specialization",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "specialization-id-here",
+									"description": "Specialization ID"
+								}
+							]
+						},
+						"description": "Delete a specialization and its associated image file"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing specializations with FormData image uploads"
+		},
+		{
+			"name": "Client",
+			"item": [
+				{
+					"name": "Get All Clients",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/client",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"client"
+							]
+						},
+						"description": "Get all clients sorted by creation date"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Client By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/client/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"client",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "client-id-here",
+									"description": "Client ID"
+								}
+							]
+						},
+						"description": "Get a specific client by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Client",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Client Testimonial",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "Excellent service and great support throughout the project.",
+									"type": "text"
+								},
+								{
+									"key": "rating",
+									"value": "5",
+									"type": "text",
+									"description": "Rating value (0-5)"
+								},
+								{
+									"key": "authorName",
+									"value": "John Doe",
+									"type": "text"
+								},
+								{
+									"key": "authorRole",
+									"value": "CEO",
+									"type": "text"
+								},
+								{
+									"key": "authorImage",
+									"type": "file",
+									"src": [],
+									"description": "Author image/photo file (JPEG, PNG, GIF, WebP, max 5MB)"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/client",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"client"
+							]
+						},
+						"description": "Create a new client with image upload"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Client",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Updated Client Testimonial",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "description",
+									"value": "Updated description",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "rating",
+									"value": "4",
+									"type": "text",
+									"description": "Rating value (0-5)",
+									"disabled": true
+								},
+								{
+									"key": "authorName",
+									"value": "Updated John Doe",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "authorRole",
+									"value": "CTO",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "authorImage",
+									"type": "file",
+									"src": [],
+									"description": "New author image file (optional, replaces old one)",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/client/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"client",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "client-id-here",
+									"description": "Client ID"
+								}
+							]
+						},
+						"description": "Update an existing client. All fields are optional."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Client",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/client/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"client",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "client-id-here",
+									"description": "Client ID"
+								}
+							]
+						},
+						"description": "Delete a client and its associated image file"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing clients with FormData image uploads"
+		},
+		{
+			"name": "Team Member",
+			"item": [
+				{
+					"name": "Get All Team Members",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/team-member",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"team-member"
+							]
+						},
+						"description": "Get all team members sorted by creation date"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Team Member By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/team-member/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"team-member",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "team-member-id-here",
+									"description": "Team Member ID"
+								}
+							]
+						},
+						"description": "Get a specific team member by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Team Member",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "employeeName",
+									"value": "John Doe",
+									"type": "text"
+								},
+								{
+									"key": "designation",
+									"value": "Senior Developer",
+									"type": "text"
+								},
+								{
+									"key": "shortDescription",
+									"value": "Experienced developer with 5+ years in full-stack development",
+									"type": "text",
+									"description": "Short description of the team member"
+								},
+								{
+									"key": "facebook",
+									"value": "https://www.facebook.com/john.doe",
+									"type": "text",
+									"description": "Facebook profile URL (optional, must be a valid URL if provided)"
+								},
+								{
+									"key": "linkedin",
+									"value": "https://www.linkedin.com/in/john-doe",
+									"type": "text",
+									"description": "LinkedIn profile URL (optional, must be a valid URL if provided)"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": [],
+									"description": "Team member photo/image file (JPEG, PNG, GIF, WebP, max 5MB)"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/team-member",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"team-member"
+							]
+						},
+						"description": "Create a new team member with image upload using FormData. Facebook and LinkedIn fields are optional and must be valid URLs if provided."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Team Member",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "employeeName",
+									"value": "Updated John Doe",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "designation",
+									"value": "Lead Developer",
+									"type": "text",
+									"disabled": true
+								},
+								{
+									"key": "shortDescription",
+									"value": "Updated short description of the team member",
+									"type": "text",
+									"description": "Short description of the team member",
+									"disabled": true
+								},
+								{
+									"key": "facebook",
+									"value": "https://www.facebook.com/john.doe",
+									"type": "text",
+									"description": "Facebook profile URL (optional, must be a valid URL if provided)",
+									"disabled": true
+								},
+								{
+									"key": "linkedin",
+									"value": "https://www.linkedin.com/in/john-doe",
+									"type": "text",
+									"description": "LinkedIn profile URL (optional, must be a valid URL if provided)",
+									"disabled": true
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": [],
+									"description": "New image file (optional, replaces old one)",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/team-member/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"team-member",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "team-member-id-here",
+									"description": "Team Member ID"
+								}
+							]
+						},
+						"description": "Update an existing team member. All fields are optional. Uses FormData for image handling. Facebook and LinkedIn fields are optional and must be valid URLs if provided."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Team Member",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/team-member/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"team-member",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "team-member-id-here",
+									"description": "Team Member ID"
+								}
+							]
+						},
+						"description": "Delete a team member and its associated image file"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing team members with FormData image uploads. Team members can include optional Facebook and LinkedIn profile URLs."
+		},
+		{
+			"name": "Statistic",
+			"item": [
+				{
+					"name": "Experience",
+					"item": [
+						{
+							"name": "Create Experience",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Years of Experience",
+											"type": "text"
+										},
+										{
+											"key": "experienceYear",
+											"value": "10",
+											"type": "text",
+											"description": "Number of years of experience"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": [],
+											"description": "Experience icon/image file (JPEG, PNG, GIF, WebP, max 5MB)"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/experience",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"experience"
+									]
+								},
+								"description": "Create a new experience statistic"
+							},
+							"response": []
+						},
+						{
+							"name": "Get All Experiences",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/experience",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"experience"
+									]
+								},
+								"description": "Get all experience statistics"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Experience By ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/experience/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"experience",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "experience-id-here",
+											"description": "Experience ID"
+										}
+									]
+								},
+								"description": "Get a specific experience statistic by ID"
+							},
+							"response": []
+						},
+						{
+							"name": "Update Experience",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Updated Years of Experience",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "experienceYear",
+											"value": "12",
+											"type": "text",
+											"description": "Number of years of experience",
+											"disabled": true
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": [],
+											"description": "New image file (optional, replaces old one)",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/experience/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"experience",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "experience-id-here",
+											"description": "Experience ID"
+										}
+									]
+								},
+								"description": "Update an existing experience statistic. All fields are optional."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Experience",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/experience/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"experience",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "experience-id-here",
+											"description": "Experience ID"
+										}
+									]
+								},
+								"description": "Delete an experience statistic and its associated image file"
+							},
+							"response": []
+						}
+					],
+					"description": "Endpoints for managing experience statistics"
+				},
+				{
+					"name": "Project",
+					"item": [
+						{
+							"name": "Create Project",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Completed Projects",
+											"type": "text"
+										},
+										{
+											"key": "projectNumbers",
+											"value": "150+",
+											"type": "text",
+											"description": "Number of completed projects (string format, e.g., '150+', '250+', '1000+')"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": [],
+											"description": "Project icon/image file (JPEG, PNG, GIF, WebP, max 5MB)"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/project",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"project"
+									]
+								},
+								"description": "Create a new project statistic"
+							},
+							"response": []
+						},
+						{
+							"name": "Get All Projects",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/project",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"project"
+									]
+								},
+								"description": "Get all project statistics"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Project By ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/project/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"project",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "project-id-here",
+											"description": "Project ID"
+										}
+									]
+								},
+								"description": "Get a specific project statistic by ID"
+							},
+							"response": []
+						},
+						{
+							"name": "Update Project",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Updated Completed Projects",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "projectNumbers",
+											"value": "200+",
+											"type": "text",
+											"description": "Number of completed projects (string format, e.g., '150+', '250+', '1000+')",
+											"disabled": true
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": [],
+											"description": "New image file (optional, replaces old one)",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/project/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"project",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "project-id-here",
+											"description": "Project ID"
+										}
+									]
+								},
+								"description": "Update an existing project statistic. All fields are optional."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Project",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/project/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"project",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "project-id-here",
+											"description": "Project ID"
+										}
+									]
+								},
+								"description": "Delete a project statistic and its associated image file"
+							},
+							"response": []
+						}
+					],
+					"description": "Endpoints for managing project statistics"
+				},
+				{
+					"name": "Follower",
+					"item": [
+						{
+							"name": "Create Follower",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Social Media Followers",
+											"type": "text"
+										},
+										{
+											"key": "followersNumbers",
+											"value": "5000",
+											"type": "text",
+											"description": "Number of followers"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": [],
+											"description": "Follower icon/image file (JPEG, PNG, GIF, WebP, max 5MB)"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/follower",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"follower"
+									]
+								},
+								"description": "Create a new follower statistic"
+							},
+							"response": []
+						},
+						{
+							"name": "Get All Followers",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/follower",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"follower"
+									]
+								},
+								"description": "Get all follower statistics"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Follower By ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/follower/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"follower",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "follower-id-here",
+											"description": "Follower ID"
+										}
+									]
+								},
+								"description": "Get a specific follower statistic by ID"
+							},
+							"response": []
+						},
+						{
+							"name": "Update Follower",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Updated Social Media Followers",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "followersNumbers",
+											"value": "6000",
+											"type": "text",
+											"description": "Number of followers",
+											"disabled": true
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": [],
+											"description": "New image file (optional, replaces old one)",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/follower/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"follower",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "follower-id-here",
+											"description": "Follower ID"
+										}
+									]
+								},
+								"description": "Update an existing follower statistic. All fields are optional."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Follower",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/follower/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"follower",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "follower-id-here",
+											"description": "Follower ID"
+										}
+									]
+								},
+								"description": "Delete a follower statistic and its associated image file"
+							},
+							"response": []
+						}
+					],
+					"description": "Endpoints for managing follower statistics"
+				},
+				{
+					"name": "Award",
+					"item": [
+						{
+							"name": "Create Award",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Awards Won",
+											"type": "text"
+										},
+										{
+											"key": "awardNumbers",
+											"value": "25",
+											"type": "text",
+											"description": "Number of awards"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": [],
+											"description": "Award icon/image file (JPEG, PNG, GIF, WebP, max 5MB)"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/award",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"award"
+									]
+								},
+								"description": "Create a new award statistic"
+							},
+							"response": []
+						},
+						{
+							"name": "Get All Awards",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/award",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"award"
+									]
+								},
+								"description": "Get all award statistics"
+							},
+							"response": []
+						},
+						{
+							"name": "Get Award By ID",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/award/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"award",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "award-id-here",
+											"description": "Award ID"
+										}
+									]
+								},
+								"description": "Get a specific award statistic by ID"
+							},
+							"response": []
+						},
+						{
+							"name": "Update Award",
+							"request": {
+								"method": "PATCH",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Updated Awards Won",
+											"type": "text",
+											"disabled": true
+										},
+										{
+											"key": "awardNumbers",
+											"value": "30",
+											"type": "text",
+											"description": "Number of awards",
+											"disabled": true
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": [],
+											"description": "New image file (optional, replaces old one)",
+											"disabled": true
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/award/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"award",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "award-id-here",
+											"description": "Award ID"
+										}
+									]
+								},
+								"description": "Update an existing award statistic. All fields are optional."
+							},
+							"response": []
+						},
+						{
+							"name": "Delete Award",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/statistic/award/:id",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"statistic",
+										"award",
+										":id"
+									],
+									"variable": [
+										{
+											"key": "id",
+											"value": "award-id-here",
+											"description": "Award ID"
+										}
+									]
+								},
+								"description": "Delete an award statistic and its associated image file"
+							},
+							"response": []
+						}
+					],
+					"description": "Endpoints for managing award statistics"
+				}
+			],
+			"description": "Endpoints for managing statistics (Experience, Project, Follower, Award) with FormData image uploads"
+		},
+		{
+			"name": "Media Publication",
+			"item": [
+				{
+					"name": "Get All Media Publications",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/media-publications?page=1&limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"media-publications"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1",
+									"description": "Page number for pagination (default: 1)",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "10",
+									"description": "Number of items per page (default: 10)",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search term to filter by org, title, or date",
+									"disabled": true
+								},
+								{
+									"key": "org",
+									"value": "",
+									"description": "Filter by organization/publication name",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get all media publications with optional pagination and filtering. Supports search by org, title, or date, and filtering by organization name."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Media Publication By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/media-publications/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"media-publications",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "media-publication-id-here",
+									"description": "Media Publication ID"
+								}
+							]
+						},
+						"description": "Get a specific media publication by ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Media Publication",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text",
+								"description": "Bearer token for authentication (required)"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "org",
+									"value": "Tech Magazine",
+									"type": "text",
+									"description": "Organization/Publication name (required)"
+								},
+								{
+									"key": "title",
+									"value": "Sustainable Architecture: The Future of Green Building",
+									"type": "text",
+									"description": "Article title (required)"
+								},
+								{
+									"key": "date",
+									"value": "2024-01-15",
+									"type": "text",
+									"description": "Publication date (required)"
+								},
+								{
+									"key": "link",
+									"value": "https://example.com/article/sustainable-architecture",
+									"type": "text",
+									"description": "Article URL - must be a valid URL (required)"
+								},
+								{
+									"key": "img",
+									"type": "file",
+									"src": [],
+									"description": "Image file (JPEG, PNG, GIF, WebP, max 5MB) - Optional"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/media-publications",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"media-publications"
+							]
+						},
+						"description": "Create a new media publication. Requires authentication. All fields except 'img' are required. The 'link' field must be a valid URL. The 'img' field is optional and accepts image file uploads."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Media Publication",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text",
+								"description": "Bearer token for authentication (required)"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "org",
+									"value": "Updated Tech Magazine",
+									"type": "text",
+									"description": "Organization/Publication name (optional)",
+									"disabled": true
+								},
+								{
+									"key": "title",
+									"value": "Updated Article Title",
+									"type": "text",
+									"description": "Article title (optional)",
+									"disabled": true
+								},
+								{
+									"key": "date",
+									"value": "2024-02-20",
+									"type": "text",
+									"description": "Publication date (optional)",
+									"disabled": true
+								},
+								{
+									"key": "link",
+									"value": "https://example.com/article/updated-article",
+									"type": "text",
+									"description": "Article URL - must be a valid URL (optional)",
+									"disabled": true
+								},
+								{
+									"key": "img",
+									"type": "file",
+									"src": [],
+									"description": "New image file (optional, replaces old one)",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/media-publications/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"media-publications",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "media-publication-id-here",
+									"description": "Media Publication ID"
+								}
+							]
+						},
+						"description": "Update an existing media publication. Requires authentication. All fields are optional. If a new image is uploaded, it will replace the old one."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Media Publication",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text",
+								"description": "Bearer token for authentication (required)"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/media-publications/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"media-publications",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "media-publication-id-here",
+									"description": "Media Publication ID"
+								}
+							]
+						},
+						"description": "Delete a media publication and its associated image file. Requires authentication."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing media publications with FormData image uploads. Media publications track articles, publications, and media coverage with organization name, title, publication date, article URL, and optional image."
+		},
+		{
+			"name": "Interior Design Service",
+			"item": [
+				{
+					"name": "Get All Services",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/services",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"services"
+							]
+						},
+						"description": "Get all interior design services"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Featured Services",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/services/featured",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"services",
+								"featured"
+							]
+						},
+						"description": "Get all featured services (where feature === true)"
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Hero Data",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/services/hero",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"services",
+								"hero"
+							]
+						},
+						"description": "Get all hero data from all services"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Service By Slug",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/services/:slug",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"services",
+								":slug"
+							],
+							"variable": [
+								{
+									"key": "slug",
+									"value": "service-slug-here",
+									"description": "Service slug"
+								}
+							]
+						},
+						"description": "Get a specific service by slug"
+					},
+					"response": []
+				},
+				{
+					"name": "Create Service",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text",
+								"description": "Bearer token for authentication (required)"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "slug",
+									"value": "interior-design-service",
+									"type": "text",
+									"description": "Service slug (auto-generated from hero.title if not provided)"
+								},
+								{
+									"key": "hero[title]",
+									"value": "Interior Design Service",
+									"type": "text",
+									"description": "Hero section title (required)"
+								},
+								{
+									"key": "hero[description]",
+									"value": "Transform your space with our expert interior design services",
+									"type": "text",
+									"description": "Hero section description (required)"
+								},
+								{
+									"key": "hero[image]",
+									"type": "file",
+									"src": [],
+									"description": "Hero image file (JPEG, PNG, GIF, WebP, max 5MB) - Required"
+								},
+								{
+									"key": "philosophy",
+									"value": "{\"sectionLabel\": \"Our Philosophy\", \"title\": \"Design Excellence\", \"description\": \"We believe in creating spaces that reflect your personality and lifestyle.\"}",
+									"type": "text",
+									"description": "Philosophy object as JSON string: {sectionLabel, title, description} (required)"
+								},
+								{
+									"key": "stats",
+									"value": "{\"interiorProjects\": {\"count\": 150, \"label\": \"Projects\", \"suffix\": \"+\"}, \"designAwards\": {\"count\": 25, \"label\": \"Awards\", \"suffix\": \"\"}, \"clientSatisfaction\": {\"percentage\": 98, \"label\": \"Satisfaction\", \"suffix\": \"%\"}}",
+									"type": "text",
+									"description": "Stats object as JSON string with interiorProjects, designAwards, clientSatisfaction (required). Each stat object must have: count (number), label (string, min 1 char), suffix (string - can be empty \"\" if no suffix needed). Example: {\"interiorProjects\": {\"count\": 150, \"label\": \"Projects\", \"suffix\": \"+\"}, \"designAwards\": {\"count\": 25, \"label\": \"Awards\", \"suffix\": \"\"}, \"clientSatisfaction\": {\"percentage\": 98, \"label\": \"Satisfaction\", \"suffix\": \"%\"}}"
+								},
+								{
+									"key": "projects",
+									"value": "[{\"id\": \"project-1\", \"title\": \"Modern Living Room\", \"slug\": \"modern-living-room\", \"description\": \"A contemporary living space design\", \"image\": \"\"}, {\"id\": \"project-2\", \"title\": \"Luxury Bedroom\", \"slug\": \"luxury-bedroom\", \"description\": \"Elegant bedroom design\", \"image\": \"\"}]",
+									"type": "text",
+									"description": "Projects array as JSON string. Each project needs: id, title, slug, description. Image will be set from uploaded files. (required)"
+								},
+								{
+									"key": "projects[0][image]",
+									"type": "file",
+									"src": [],
+									"description": "Project 0 image file (matches projects[0] in projects array)"
+								},
+								{
+									"key": "projects[1][image]",
+									"type": "file",
+									"src": [],
+									"description": "Project 1 image file (matches projects[1] in projects array)"
+								},
+								{
+									"key": "designPattern",
+									"value": "{\"clientCount\": 500, \"patterns\": [{\"title\": \"Consultation\", \"description\": \"Initial design consultation\", \"duration\": \"1 week\"}, {\"title\": \"Design\", \"description\": \"Custom design creation\", \"duration\": \"2 weeks\"}]}",
+									"type": "text",
+									"description": "Design pattern object as JSON string with clientCount and patterns array. Images will be set from uploaded files. (required)"
+								},
+								{
+									"key": "designPattern[images][]",
+									"type": "file",
+									"src": [],
+									"description": "Design pattern image 1 (required - need 2 images total)"
+								},
+								{
+									"key": "designPattern[images][]",
+									"type": "file",
+									"src": [],
+									"description": "Design pattern image 2 (required - need 2 images total)"
+								},
+								{
+									"key": "serviceSlugs",
+									"value": "[\"other-service-slug-1\", \"other-service-slug-2\"]",
+									"type": "text",
+									"description": "Array of other service slugs (optional, JSON string array)"
+								},
+								{
+									"key": "feature",
+									"value": "true",
+									"type": "text",
+									"description": "Feature flag (boolean: true or false, optional, defaults to false)"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/services",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"services"
+							]
+						},
+						"description": "Create a new interior design service. Requires authentication. Use form-data format. Complex fields (philosophy, stats, projects, designPattern, serviceSlugs) should be provided as JSON strings. Image files should be uploaded separately: hero[image] for hero image, projects[N][image] for each project image, and designPattern[images][] for design pattern images (exactly 2 images required). The slug will be auto-generated from hero.title if not provided."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Service",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text",
+								"description": "Bearer token for authentication (required)"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "hero",
+									"value": "{\"title\": \"Updated Service Title\", \"description\": \"Updated description\", \"image\": \"https://example.com/image.jpg\"}",
+									"type": "text",
+									"description": "Hero object as JSON string (optional)",
+									"disabled": true
+								},
+								{
+									"key": "philosophy",
+									"value": "{\"sectionLabel\": \"Updated Label\", \"title\": \"Updated Title\", \"description\": \"Updated description\"}",
+									"type": "text",
+									"description": "Philosophy object as JSON string (optional)",
+									"disabled": true
+								},
+								{
+									"key": "stats",
+									"value": "{\"interiorProjects\": {\"count\": 200, \"label\": \"Projects\", \"suffix\": \"+\"}, \"designAwards\": {\"count\": 30, \"label\": \"Awards\", \"suffix\": \"\"}, \"clientSatisfaction\": {\"percentage\": 99, \"label\": \"Satisfaction\", \"suffix\": \"%\"}}",
+									"type": "text",
+									"description": "Stats object as JSON string (optional). Each stat object must have: count (number), label (string, min 1 char), suffix (string - can be empty \"\" if no suffix needed)",
+									"disabled": true
+								},
+								{
+									"key": "designPattern",
+									"value": "{\"images\": [\"https://example.com/image1.jpg\", \"https://example.com/image2.jpg\"], \"clientCount\": 600, \"patterns\": [{\"title\": \"Updated Pattern\", \"description\": \"Updated description\", \"duration\": \"2 weeks\"}]}",
+									"type": "text",
+									"description": "Design pattern object as JSON string with image URLs (optional)",
+									"disabled": true
+								},
+								{
+									"key": "serviceSlugs",
+									"value": "[\"updated-service-slug-1\"]",
+									"type": "text",
+									"description": "Array of other service slugs as JSON string (optional)",
+									"disabled": true
+								},
+								{
+									"key": "feature",
+									"value": "false",
+									"type": "text",
+									"description": "Feature flag (boolean: true or false, optional)",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/services/:slug",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"services",
+								":slug"
+							],
+							"variable": [
+								{
+									"key": "slug",
+									"value": "service-slug-here",
+									"description": "Service slug"
+								}
+							]
+						},
+						"description": "Update service-level fields (hero, philosophy, stats, designPattern, serviceSlugs, feature) by slug. Requires authentication. All fields are optional. Use JSON strings for complex objects. For images, provide URLs in the JSON objects."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Project By Slug",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							},
+							"raw": "{\n  \"title\": \"Updated Project Title\",\n  \"description\": \"Updated project description\",\n  \"image\": \"https://example.com/updated-image.jpg\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/services/project/:slug",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"services",
+								"project",
+								":slug"
+							],
+							"variable": [
+								{
+									"key": "slug",
+									"value": "project-slug-here",
+									"description": "Project slug"
+								}
+							]
+						},
+						"description": "Update a specific project by slug. All fields (title, description, image) are optional. Provide image as URL string."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Service By Slug",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text",
+								"description": "Bearer token for authentication (required)"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/services/:slug",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"services",
+								":slug"
+							],
+							"variable": [
+								{
+									"key": "slug",
+									"value": "service-slug-here",
+									"description": "Service slug"
+								}
+							]
+						},
+						"description": "Delete a specific service by slug. Requires authentication."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing interior design services with FormData image uploads. Services include hero section, philosophy, stats, projects, design patterns, and related services. Complex fields should be provided as JSON strings in form-data."
+		},
+		{
+			"name": "Blog",
+			"item": [
+				{
+					"name": "Get All Blogs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/blog?category=&isPublished=&search=&page=&limit=",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"blog"
+							],
+							"query": [
+								{
+									"key": "category",
+									"value": "",
+									"description": "Filter by category (optional)",
+									"disabled": true
+								},
+								{
+									"key": "isPublished",
+									"value": "",
+									"description": "Filter by publication status: true or false (optional)",
+									"disabled": true
+								},
+								{
+									"key": "search",
+									"value": "",
+									"description": "Search blogs by title or content (optional)",
+									"disabled": true
+								},
+								{
+									"key": "page",
+									"value": "",
+									"description": "Page number for pagination (optional)",
+									"disabled": true
+								},
+								{
+									"key": "limit",
+									"value": "",
+									"description": "Number of items per page (optional)",
+									"disabled": true
+								}
+							]
+						},
+						"description": "Get all blogs with optional filters (category, isPublished, search) and pagination (page, limit). Public endpoint."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Blog By Slug",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/blog/:slug",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"blog",
+								":slug"
+							],
+							"variable": [
+								{
+									"key": "slug",
+									"value": "blog-slug-here",
+									"description": "Blog slug"
+								}
+							]
+						},
+						"description": "Get a specific blog by slug. Public endpoint."
+					},
+					"response": []
+				},
+				{
+					"name": "Create Blog",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text",
+								"description": "Bearer token for authentication (required)"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "slug",
+									"value": "sustainable-design-trends-2024",
+									"type": "text",
+									"description": "Blog slug (lowercase, numbers, hyphens only)"
+								},
+								{
+									"key": "title",
+									"value": "Sustainable Design Trends for 2024",
+									"type": "text",
+									"description": "Blog title"
+								},
+								{
+									"key": "introduction",
+									"value": "{\"title\": \"Introduction Title\", \"description\": \"Introduction description text here\"}",
+									"type": "text",
+									"description": "Introduction object as JSON string with title and description"
+								},
+								{
+									"key": "descriptionSection",
+									"value": "{\"title\": \"Description Section Title\", \"description\": \"Description section content here\"}",
+									"type": "text",
+									"description": "Description section object as JSON string with title and description"
+								},
+								{
+									"key": "publicationDate",
+									"value": "2024-01-15",
+									"type": "text",
+									"description": "Publication date (ISO date string)"
+								},
+								{
+									"key": "category",
+									"value": "Design",
+									"type": "text",
+									"description": "Blog category"
+								},
+								{
+									"key": "readingTime",
+									"value": "5",
+									"type": "text",
+									"description": "Reading time in minutes (number)"
+								},
+								{
+									"key": "authorName",
+									"value": "John Doe",
+									"type": "text",
+									"description": "Author name"
+								},
+								{
+									"key": "tableOfContents",
+									"value": "[\"Introduction\", \"Main Content\", \"Conclusion\"]",
+									"type": "text",
+									"description": "Table of contents as JSON array of strings (optional)",
+									"disabled": true
+								},
+								{
+									"key": "hero_image",
+									"type": "file",
+									"src": [],
+									"description": "Hero image file (optional - can also provide URL string)"
+								},
+								{
+									"key": "hero_image",
+									"value": "https://example.com/hero-image.jpg",
+									"type": "text",
+									"description": "Hero image URL (optional - alternative to file upload)",
+									"disabled": true
+								},
+								{
+									"key": "isPublished",
+									"value": "true",
+									"type": "text",
+									"description": "Publication status (true/false, optional, defaults to false)",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/blog",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"blog"
+							]
+						},
+						"description": "Create a new blog post. Requires authentication. Upload hero_image as file or provide URL. Complex fields (introduction, descriptionSection, tableOfContents) should be provided as JSON strings."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Blog By Slug",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text",
+								"description": "Bearer token for authentication (required)"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "Updated Blog Title",
+									"type": "text",
+									"description": "Updated title (optional)",
+									"disabled": true
+								},
+								{
+									"key": "introduction",
+									"value": "{\"title\": \"Updated Introduction Title\", \"description\": \"Updated introduction description\"}",
+									"type": "text",
+									"description": "Updated introduction object as JSON string (optional)",
+									"disabled": true
+								},
+								{
+									"key": "descriptionSection",
+									"value": "{\"title\": \"Updated Description Title\", \"description\": \"Updated description content\"}",
+									"type": "text",
+									"description": "Updated description section object as JSON string (optional)",
+									"disabled": true
+								},
+								{
+									"key": "publicationDate",
+									"value": "2024-02-01",
+									"type": "text",
+									"description": "Updated publication date (ISO date string, optional)",
+									"disabled": true
+								},
+								{
+									"key": "category",
+									"value": "Updated Category",
+									"type": "text",
+									"description": "Updated category (optional)",
+									"disabled": true
+								},
+								{
+									"key": "readingTime",
+									"value": "7",
+									"type": "text",
+									"description": "Updated reading time in minutes (optional)",
+									"disabled": true
+								},
+								{
+									"key": "authorName",
+									"value": "Jane Smith",
+									"type": "text",
+									"description": "Updated author name (optional)",
+									"disabled": true
+								},
+								{
+									"key": "tableOfContents",
+									"value": "[\"Updated Section 1\", \"Updated Section 2\"]",
+									"type": "text",
+									"description": "Updated table of contents as JSON array (optional)",
+									"disabled": true
+								},
+								{
+									"key": "hero_image",
+									"type": "file",
+									"src": [],
+									"description": "Updated hero image file (optional)",
+									"disabled": true
+								},
+								{
+									"key": "hero_image",
+									"value": "https://example.com/updated-hero.jpg",
+									"type": "text",
+									"description": "Updated hero image URL (optional - alternative to file upload)",
+									"disabled": true
+								},
+								{
+									"key": "isPublished",
+									"value": "true",
+									"type": "text",
+									"description": "Updated publication status (true/false, optional)",
+									"disabled": true
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/blog/:slug",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"blog",
+								":slug"
+							],
+							"variable": [
+								{
+									"key": "slug",
+									"value": "blog-slug-here",
+									"description": "Blog slug"
+								}
+							]
+						},
+						"description": "Update a blog post by slug. Requires authentication. All fields are optional. At least one field must be provided. Upload hero_image as file or provide URL. Complex fields should be provided as JSON strings."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Blog By Slug",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text",
+								"description": "Bearer token for authentication (required)"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/blog/:slug",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"blog",
+								":slug"
+							],
+							"variable": [
+								{
+									"key": "slug",
+									"value": "blog-slug-here",
+									"description": "Blog slug"
+								}
+							]
+						},
+						"description": "Delete a blog post by slug. Requires authentication."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for managing blog posts. Supports file uploads for hero images and JSON strings for complex fields (introduction, descriptionSection, tableOfContents). Public endpoints for reading, protected endpoints for creating, updating, and deleting."
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
+
